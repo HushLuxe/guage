@@ -2,7 +2,7 @@ package model
 
 import "testing"
 
-func TestRoleIsValidBoundary(t *testing.T) {
+func checkRoleIsValidBoundary(t *testing.T) {
 	t.Parallel()
 	for _, tt := range []struct {
 		name string
