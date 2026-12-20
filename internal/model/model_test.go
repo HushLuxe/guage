@@ -10,6 +10,7 @@ import (
 
 func TestSeverityOrdering(t *testing.T) {
 	t.Parallel()
+	t.Run("role IsValid boundary", checkRoleIsValidBoundary)
 	for _, tt := range []struct {
 		name         string
 		lower, upper model.Severity
