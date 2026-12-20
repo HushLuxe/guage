@@ -1,21 +1,26 @@
-package model
+package model_test
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/posture-sec/guage/internal/model"
+)
 
 func checkRoleIsValidBoundary(t *testing.T) {
+	t.Helper()
 	t.Parallel()
 	for _, tt := range []struct {
 		name string
-		role Role
+		role model.Role
 		want bool
 	}{
-		{"empty role", Role(""), false},
-		{"unknown role", Role("admin"), false},
-		{"issuer", RoleIssuer, true},
-		{"treasury", RoleTreasury, true},
-		{"distribution", RoleDistribution, true},
-		{"merchant", RoleMerchant, true},
-		{"other", RoleOther, true},
+		{"empty role", model.Role(""), false},
+		{"unknown role", model.Role("admin"), false},
+		{"issuer", model.RoleIssuer, true},
+		{"treasury", model.RoleTreasury, true},
+		{"distribution", model.RoleDistribution, true},
+		{"merchant", model.RoleMerchant, true},
+		{"other", model.RoleOther, true},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
